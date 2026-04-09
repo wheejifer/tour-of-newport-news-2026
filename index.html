@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fount Cycling — Tour of Newport News 2026</title>
+    <style>
+        :root {
+            --orange: #e8590c;
+            --orange-light: #fff4e6;
+            --blue: #1971c2;
+            --blue-light: #e7f5ff;
+            --green: #2b8a3e;
+            --green-light: #ebfbee;
+            --red: #e03131;
+            --purple: #7048e8;
+            --purple-light: #f3f0ff;
+            --gray-50: #f8f9fa;
+            --gray-100: #f1f3f5;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-500: #868e96;
+            --gray-700: #495057;
+            --gray-900: #212529;
+            --radius: 12px;
+            --shadow: 0 1px 3px rgba(0,0,0,.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--gray-100); color: var(--gray-900); line-height: 1.5; background-image: url('fount.png'); background-size: cover; background-position: center top; background-attachment: fixed; background-repeat: no-repeat; }
+        body::before { content: ''; position: fixed; inset: 0; background: rgba(255,255,255,.88); z-index: -1; }
+
+        /* Header */
+        .header { background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%); color: #fff; padding: 28px 32px 22px; }
+        .header-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+        .header-left { display: flex; align-items: center; gap: 14px; }
+        .logo { font-size: 28px; }
+        .header h1 { font-size: 22px; font-weight: 700; }
+        .header h1 span { font-weight: 400; opacity: .8; font-size: 16px; }
+        .header-sub { font-size: 13px; opacity: .7; margin-top: 4px; }
+        .badge { background: var(--orange); padding: 5px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+
+        /* CSS tabs */
+        .tab-input { display: none; }
+        .tab-bar { background: #fff; display: flex; padding: 0 32px; gap: 0; border-bottom: 1px solid var(--gray-200); overflow-x: auto; }
+        .tab-label { padding: 13px 20px; font-size: 13px; font-weight: 500; color: var(--gray-500); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; }
+        .tab-label:hover { color: var(--orange); background: var(--orange-light); }
+        #tabRiders:checked ~ .tab-bar .tab-label[for="tabRiders"],
+        #tabFri:checked ~ .tab-bar .tab-label[for="tabFri"],
+        #tabSat:checked ~ .tab-bar .tab-label[for="tabSat"],
+        #tabSun:checked ~ .tab-bar .tab-label[for="tabSun"],
+        #tabInfo:checked ~ .tab-bar .tab-label[for="tabInfo"] { color: var(--orange); border-bottom-color: var(--orange); font-weight: 700; }
+        .tab-content { display: none; }
+        #tabRiders:checked ~ .container .tc-riders,
+        #tabFri:checked ~ .container .tc-fri,
+        #tabSat:checked ~ .container .tc-sat,
+        #tabSun:checked ~ .container .tc-sun,
+        #tabInfo:checked ~ .container .tc-info { display: block; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 24px 20px 48px; }
+
+        /* Section titles */
+        .stitle { font-size: 18px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+        .stitle .icon { font-size: 22px; }
+
+        /* Weather cards */
+        .weather-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+        @media (max-width: 700px) { .weather-row { grid-template-columns: 1fr; } }
+        .weather-card { background: #fff; border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); text-align: center; }
+        .weather-card .day { font-size: 14px; font-weight: 700; color: var(--gray-700); margin-bottom: 4px; }
+        .weather-card .temp { font-size: 32px; font-weight: 800; color: var(--orange); }
+        .weather-card .temp span { font-size: 16px; font-weight: 500; color: var(--gray-500); }
+        .weather-card .desc { font-size: 13px; color: var(--gray-500); margin-top: 4px; }
+        .weather-card .wind { font-size: 12px; color: var(--gray-500); margin-top: 2px; }
+        .weather-card .emoji { font-size: 36px; margin-bottom: 6px; }
+
+        /* Rider cards */
+        .riders { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 28px; }
+        .rider-card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+        .rider-header { padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .rider-header h3 { font-size: 16px; font-weight: 700; }
+        .cat-badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 12px; text-transform: uppercase; }
+        .cat-45 { background: var(--blue-light); color: var(--blue); }
+        .cat-34 { background: var(--green-light); color: var(--green); }
+        .cat-pro { background: var(--orange-light); color: var(--orange); }
+        .cat-masters { background: var(--purple-light); color: var(--purple); }
+        .cat-fixie { background: #f8f0fc; color: #862e9c; }
+        .rider-body { padding: 0 20px 16px; }
+        .rider-body table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .rider-body th { text-align: left; font-weight: 600; color: var(--gray-500); padding: 6px 0; font-size: 11px; text-transform: uppercase; letter-spacing: .3px; border-bottom: 1px solid var(--gray-200); }
+        .rider-body td { padding: 8px 0; border-bottom: 1px solid var(--gray-100); color: var(--gray-700); }
+        .rider-body td:last-child { text-align: right; }
+        .time-highlight { font-weight: 700; color: var(--orange); }
+        .result-cell { font-weight: 600; color: var(--gray-500); font-style: italic; font-size: 12px; }
+
+        /* Race schedule */
+        .schedule-card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 20px; overflow: hidden; }
+        .schedule-header { padding: 16px 20px; background: var(--gray-50); border-bottom: 1px solid var(--gray-200); }
+        .schedule-header h3 { font-size: 15px; font-weight: 700; }
+        .schedule-header p { font-size: 12px; color: var(--gray-500); margin-top: 2px; }
+        .schedule-body { padding: 0; }
+        .race-row { display: flex; align-items: center; padding: 12px 20px; border-bottom: 1px solid var(--gray-100); gap: 12px; }
+        .race-row:last-child { border-bottom: none; }
+        .race-row.highlighted { background: #fff9db; border-left: 3px solid var(--orange); }
+        .race-time { font-size: 13px; font-weight: 700; color: var(--gray-900); min-width: 75px; }
+        .race-name { font-size: 13px; color: var(--gray-700); flex: 1; }
+        .race-duration { font-size: 12px; color: var(--gray-500); }
+        .race-rider { font-size: 11px; font-weight: 700; color: var(--orange); }
+
+        /* Info cards */
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+        @media (max-width: 700px) { .info-grid { grid-template-columns: 1fr; } }
+        .info-card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+        .info-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        .info-card p, .info-card li { font-size: 13px; color: var(--gray-700); line-height: 1.7; }
+        .info-card ul { padding-left: 18px; }
+        .info-card a { color: var(--blue); text-decoration: none; font-weight: 600; }
+        .info-card a:hover { text-decoration: underline; }
+        .address { font-size: 13px; color: var(--gray-700); background: var(--gray-50); padding: 10px 14px; border-radius: 8px; border-left: 3px solid var(--blue); margin-top: 8px; }
+
+        /* Footer */
+        .footer { text-align: center; padding: 20px; font-size: 12px; color: var(--gray-500); }
+        .footer a { color: var(--orange); text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<input type="radio" name="tab" id="tabRiders" class="tab-input" checked>
+<input type="radio" name="tab" id="tabFri" class="tab-input">
+<input type="radio" name="tab" id="tabSat" class="tab-input">
+<input type="radio" name="tab" id="tabSun" class="tab-input">
+<input type="radio" name="tab" id="tabInfo" class="tab-input">
+
+<div class="header">
+    <div class="header-top">
+        <div class="header-left">
+            <div class="logo">&#127930;</div>
+            <div>
+                <h1>Fount Cycling <span>— Tour of Newport News 2026</span></h1>
+                <div class="header-sub">April 10&ndash;12, 2026 &middot; Newport News &amp; Yorktown, VA</div>
+            </div>
+        </div>
+        <span class="badge">Race Weekend</span>
+    </div>
+</div>
+
+<div class="tab-bar">
+    <label class="tab-label" for="tabRiders">&#127930; Riders</label>
+    <label class="tab-label" for="tabFri">Friday 4/10</label>
+    <label class="tab-label" for="tabSat">Saturday 4/11</label>
+    <label class="tab-label" for="tabSun">Sunday 4/12</label>
+    <label class="tab-label" for="tabInfo">&#9432; Info &amp; Logistics</label>
+</div>
+
+<div class="container">
+
+<!-- ============================================================ -->
+<!-- WEATHER -->
+<!-- ============================================================ -->
+<div class="weather-row" style="margin-top:4px">
+    <div class="weather-card">
+        <div class="emoji">&#9728;&#65039;</div>
+        <div class="day">Friday, April 10</div>
+        <div class="temp">74&deg;F <span>/ 38&deg;F</span></div>
+        <div class="desc">Foggy AM &rarr; Sunny PM</div>
+        <div class="wind">Wind: S 0&ndash;6 mph &middot; Rain: 0%</div>
+    </div>
+    <div class="weather-card">
+        <div class="emoji">&#9728;&#65039;</div>
+        <div class="day">Saturday, April 11</div>
+        <div class="temp">75&deg;F <span>/ 51&deg;F</span></div>
+        <div class="desc">Mostly Sunny &rarr; Clear</div>
+        <div class="wind">Wind: N&ndash;NE 3&ndash;6 mph &middot; Rain: 2%</div>
+    </div>
+    <div class="weather-card">
+        <div class="emoji">&#9728;&#65039;</div>
+        <div class="day">Sunday, April 12</div>
+        <div class="temp">77&deg;F <span>/ 50&deg;F</span></div>
+        <div class="desc">Mostly Sunny &rarr; Sunny</div>
+        <div class="wind">Wind: E&ndash;SE 1&ndash;6 mph &middot; Rain: 0%</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- TAB: RIDERS                                                   -->
+<!-- ============================================================ -->
+<div class="tab-content tc-riders">
+    <div class="stitle"><span class="icon">&#127930;</span> Fount Cycling Riders &mdash; Race Schedule &amp; Results</div>
+
+    <div class="riders">
+
+        <!-- Chris Bumpas -->
+        <div class="rider-card">
+            <div class="rider-header">
+                <h3>Chris Bumpas</h3>
+                <span class="cat-badge cat-45">Cat 4/5</span>
+            </div>
+            <div class="rider-body">
+                <table>
+                    <tr><th>Event</th><th>Time</th><th style="text-align:right">Wx</th></tr>
+                    <tr><td>Fri &mdash; Stadium Points Race</td><td class="time-highlight">8:00 AM</td><td class="result-cell">41&deg;F &#9728;&#65039;</td></tr>
+                    <tr><td>Sat &mdash; Twilight Criterium</td><td class="time-highlight">12:15 PM</td><td class="result-cell">71&deg;F &#9728;&#65039;</td></tr>
+                    <tr><td>Sun &mdash; Fort Eustis Circuit</td><td class="time-highlight">8:00 AM</td><td class="result-cell">51&deg;F &#9728;&#65039;</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Bradley Knapp -->
+        <div class="rider-card">
+            <div class="rider-header">
+                <h3>Bradley Knapp</h3>
+                <span class="cat-badge cat-45">Cat 4/5</span>
+            </div>
+            <div class="rider-body">
+                <table>
+                    <tr><th>Event</th><th>Time</th><th style="text-align:right">Wx</th></tr>
+                    <tr><td>Fri &mdash; Stadium Points Race</td><td class="time-highlight">8:00 AM</td><td class="result-cell">41&deg;F &#9728;&#65039;</td></tr>
+                    <tr><td>Sat &mdash; Twilight Criterium</td><td class="time-highlight">12:15 PM</td><td class="result-cell">71&deg;F &#9728;&#65039;</td></tr>
+                    <tr><td>Sun &mdash; Fort Eustis Circuit</td><td class="time-highlight">8:00 AM</td><td class="result-cell">51&deg;F &#9728;&#65039;</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Zavier Pool -->
+        <div class="rider-card">
+            <div class="rider-header">
+                <h3>Zavier Pool</h3>
+                <span class="cat-badge cat-34">Cat 3/4</span>
+            </div>
+            <div class="rider-body">
+                <table>
+                    <tr><th>Event</th><th>Time</th><th style="text-align:right">Wx</th></tr>
+                    <tr><td>Fri &mdash; Stadium Points Race</td><td class="time-highlight">9:20 AM</td><td class="result-cell">48&deg;F &#9728;&#65039;</td></tr>
+                    <tr><td>Sat &mdash; Twilight Criterium</td><td class="time-highlight">1:40 PM</td><td class="result-cell">73&deg;F &#9728;&#65039;</td></tr>
+                    <tr><td>Sun &mdash; Fort Eustis Circuit</td><td class="time-highlight">1:32 PM</td><td class="result-cell">72&deg;F &#9728;&#65039;</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Bristol Albright -->
+        <div class="rider-card">
+            <div class="rider-header">
+                <h3>Bristol Albright</h3>
+                <span class="cat-badge cat-pro">W Pro 1/2/3</span>
+            </div>
+            <div class="rider-body">
+                <table>
+                    <tr><th>Event</th><th>Time</th><th style="text-align:right">Wx</th></tr>
+                    <tr><td>Fri &mdash; Stadium Points Race</td><td class="time-highlight">2:30 PM</td><td class="result-cell">72&deg;F &#9728;&#65039;</td></tr>
+                    <tr><td>Sat &mdash; Twilight Criterium</td><td class="time-highlight">6:45 PM</td><td class="result-cell">72&deg;F &#127763;</td></tr>
+                    <tr><td>Sun &mdash; Fort Eustis Circuit</td><td class="time-highlight">12:00 PM</td><td class="result-cell">68&deg;F &#9728;&#65039;</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- David Richter -->
+        <div class="rider-card">
+            <div class="rider-header">
+                <h3>David Richter</h3>
+                <span class="cat-badge cat-masters">Masters 50+</span>
+            </div>
+            <div class="rider-body">
+                <table>
+                    <tr><th>Event</th><th>Time</th><th style="text-align:right">Wx</th></tr>
+                    <tr><td>Fri &mdash; Stadium Points Race (Masters)</td><td class="time-highlight">11:00 AM</td><td class="result-cell">59&deg;F &#9728;&#65039;</td></tr>
+                    <tr><td>Fri &mdash; Fixed Gear Men</td><td class="time-highlight">12:00 PM</td><td class="result-cell">64&deg;F &#9728;&#65039;</td></tr>
+                    <tr><td>Sat &mdash; Twilight Crit (Masters)</td><td class="time-highlight">3:25 PM</td><td class="result-cell">75&deg;F &#9728;&#65039;</td></tr>
+                    <tr><td>Sat &mdash; Twilight Crit (Fixie Men)</td><td class="time-highlight">4:30 PM</td><td class="result-cell">75&deg;F &#9728;&#65039;</td></tr>
+                    <tr><td>Sun &mdash; Fort Eustis (Masters)</td><td class="time-highlight">9:40 AM</td><td class="result-cell">54&deg;F &#9728;&#65039;</td></tr>
+                    <tr><td>Sun &mdash; Fort Eustis (Fixie Men)</td><td class="time-highlight">10:52 AM</td><td class="result-cell">58&deg;F &#9728;&#65039;</td></tr>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- TAB: FRIDAY                                                   -->
+<!-- ============================================================ -->
+<div class="tab-content tc-fri">
+    <div class="stitle"><span class="icon">&#127939;</span> Friday, April 10 &mdash; Race Schedule</div>
+
+    <!-- Stadium Points Race -->
+    <div class="schedule-card">
+        <div class="schedule-header">
+            <h3>Todd Stadium Points Race <span style="font-weight:400;color:var(--gray-500)">p/b Total Civil Construction</span></h3>
+            <p>&#128205; Todd Stadium: 12465 Warwick Blvd, Newport News, VA 23606 &middot; 8:00 AM &ndash; 5:00 PM</p>
+        </div>
+        <div class="schedule-body">
+            <div class="race-row highlighted"><span class="race-time">8:00 AM</span><span class="race-name">Men Cat 4/5 (25 laps, ~30 min)</span><span class="race-duration">41&deg;F</span><span class="race-rider">Chris &middot; Bradley</span></div>
+            <div class="race-row"><span class="race-time">8:40 AM</span><span class="race-name">Women Cat 4/5 (25 laps, ~30 min)</span></div>
+            <div class="race-row highlighted"><span class="race-time">9:20 AM</span><span class="race-name">Men Cat 3/4 (35 laps, ~40 min)</span><span class="race-duration">48&deg;F</span><span class="race-rider">Zavier</span></div>
+            <div class="race-row"><span class="race-time">10:10 AM</span><span class="race-name">Women Cat 3/4 &amp; Women Masters 35+ (30 laps, ~40 min)</span></div>
+            <div class="race-row highlighted"><span class="race-time">11:00 AM</span><span class="race-name">Men Masters 35+, 45+, 55+ (45 laps, ~50 min)</span><span class="race-duration">59&deg;F</span><span class="race-rider">David</span></div>
+            <div class="race-row highlighted"><span class="race-time">12:00 PM</span><span class="race-name">Fixed Gear Men (30 laps, ~35 min)</span><span class="race-duration">64&deg;F</span><span class="race-rider">David</span></div>
+            <div class="race-row"><span class="race-time">12:50 PM</span><span class="race-name">Fixed Gear Open (25 laps, ~30 min)</span></div>
+            <div class="race-row"><span class="race-time">1:30 PM</span><span class="race-name">Men Cat 2/3 (45 laps, ~50 min)</span></div>
+            <div class="race-row highlighted"><span class="race-time">2:30 PM</span><span class="race-name">Women Pro/1/2/3 (50 laps, ~60 min)</span><span class="race-duration">72&deg;F</span><span class="race-rider">Bristol</span></div>
+            <div class="race-row"><span class="race-time">3:40 PM</span><span class="race-name">Men Pro/1/2 (60 laps, ~60 min)</span></div>
+        </div>
+    </div>
+
+    <!-- Hill Climb -->
+    <div class="schedule-card">
+        <div class="schedule-header">
+            <h3>City Center Hill Climb <span style="font-weight:400;color:var(--gray-500)">p/b Old Dominion Metals &amp; Recycling</span></h3>
+            <p>&#128205; 751 Lake Front Commons, Newport News, VA 23606 &middot; 6:30 PM &ndash; 9:30 PM</p>
+            <p style="margin-top:4px;font-size:11px;color:var(--gray-500);">Start times emailed Thursday. Podiums 15 min after each category.</p>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- TAB: SATURDAY                                                 -->
+<!-- ============================================================ -->
+<div class="tab-content tc-sat">
+    <div class="stitle"><span class="icon">&#127939;</span> Saturday, April 11 &mdash; Race Schedule</div>
+
+    <!-- Time Trial -->
+    <div class="schedule-card">
+        <div class="schedule-header">
+            <h3>Crawford Road Time Trial</h3>
+            <p>&#128205; Yorktown Middle School: 11201 George Washington Memorial Hwy, Yorktown, VA 23690 &middot; 7:30 AM &ndash; 10:30 AM</p>
+            <p style="margin-top:4px;font-size:11px;color:var(--gray-500);">Start times emailed Thursday. Podiums at the Twilight Criterium.</p>
+        </div>
+    </div>
+
+    <!-- Twilight Criterium -->
+    <div class="schedule-card">
+        <div class="schedule-header">
+            <h3>Newport News Twilight Criterium <span style="font-weight:400;color:var(--gray-500)">p/b Riverside Health</span></h3>
+            <p>&#128205; Newport News City Hall: 2400 Washington Ave, Newport News, VA 23609 &middot; 12:15 PM &ndash; 9:30 PM</p>
+        </div>
+        <div class="schedule-body">
+            <div class="race-row"><span class="race-time">12:00 PM</span><span class="race-name">Kid&rsquo;s Fun Race (10 min)</span></div>
+            <div class="race-row highlighted"><span class="race-time">12:15 PM</span><span class="race-name">Men Cat 4/5 (30 min)</span><span class="race-duration">71&deg;F</span><span class="race-rider">Chris &middot; Bradley</span></div>
+            <div class="race-row"><span class="race-time">1:00 PM</span><span class="race-name">Women Cat 4/5 (30 min)</span></div>
+            <div class="race-row highlighted"><span class="race-time">1:40 PM</span><span class="race-name">Men Cat 3/4 (40 min)</span><span class="race-duration">73&deg;F</span><span class="race-rider">Zavier</span></div>
+            <div class="race-row"><span class="race-time">2:35 PM</span><span class="race-name">Women Cat 3/4 &amp; Women Masters 35+ (40 min)</span></div>
+            <div class="race-row highlighted"><span class="race-time">3:25 PM</span><span class="race-name">Men Masters 35+, 45+, 55+ (50 min)</span><span class="race-duration">75&deg;F</span><span class="race-rider">David</span></div>
+            <div class="race-row highlighted"><span class="race-time">4:30 PM</span><span class="race-name">Fixed Gear Men (30 min)</span><span class="race-duration">75&deg;F</span><span class="race-rider">David</span></div>
+            <div class="race-row"><span class="race-time">5:05 PM</span><span class="race-name">Fixed Gear Open (30 min)</span></div>
+            <div class="race-row"><span class="race-time">5:40 PM</span><span class="race-name">Men Cat 2/3 (50 min)</span></div>
+            <div class="race-row highlighted"><span class="race-time">6:45 PM</span><span class="race-name">Women Pro/1/2/3 (40 km)</span><span class="race-duration">72&deg;F</span><span class="race-rider">Bristol</span></div>
+            <div class="race-row"><span class="race-time">8:00 PM</span><span class="race-name">Men Pro/1/2 (60 km)</span></div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- TAB: SUNDAY                                                   -->
+<!-- ============================================================ -->
+<div class="tab-content tc-sun">
+    <div class="stitle"><span class="icon">&#127939;</span> Sunday, April 12 &mdash; Race Schedule</div>
+
+    <div class="schedule-card">
+        <div class="schedule-header">
+            <h3>Fort Eustis Circuit Race <span style="font-weight:400;color:var(--gray-500)">p/b Isolatek International</span></h3>
+            <p>&#128205; Anderson Field House: 643 Dickman St, Fort Eustis, VA 23604 &middot; 8:00 AM &ndash; 3:00 PM</p>
+            <p style="margin-top:4px;font-size:11px;color:var(--gray-500);">Fort Eustis is a military installation. Follow posted security procedures at the gate.</p>
+        </div>
+        <div class="schedule-body">
+            <div class="race-row highlighted"><span class="race-time">8:00 AM</span><span class="race-name">Men Cat 4/5 (15 miles)</span><span class="race-duration">51&deg;F</span><span class="race-rider">Chris &middot; Bradley</span></div>
+            <div class="race-row"><span class="race-time">8:02 AM</span><span class="race-name">Active Duty &amp; Ret. Military Cat 4/5 (15 mi)</span></div>
+            <div class="race-row"><span class="race-time">8:45 AM</span><span class="race-name">Women Cat 4/5 (15 mi)</span></div>
+            <div class="race-row"><span class="race-time">8:46 AM</span><span class="race-name">Women Masters 35+ (15 mi)</span></div>
+            <div class="race-row"><span class="race-time">8:47 AM</span><span class="race-name">Para &mdash; Open &amp; Physical Disability (12 mi)</span></div>
+            <div class="race-row"><span class="race-time">8:48 AM</span><span class="race-name">Para &mdash; Handcycle, Recumbent, Kneeler (12 mi)</span></div>
+            <div class="race-row highlighted"><span class="race-time">9:40 AM</span><span class="race-name">Men Masters 35+, 45+, 55+ (24 miles)</span><span class="race-duration">54&deg;F</span><span class="race-rider">David</span></div>
+            <div class="race-row"><span class="race-time">10:50 AM</span><span class="race-name">Men Cat 2/3 (27 miles)</span></div>
+            <div class="race-row highlighted"><span class="race-time">10:52 AM</span><span class="race-name">Fixed Gear Men (24 miles)</span><span class="race-duration">58&deg;F</span><span class="race-rider">David</span></div>
+            <div class="race-row highlighted"><span class="race-time">12:00 PM</span><span class="race-name">Women Pro/1/2/3 (30 miles)</span><span class="race-duration">68&deg;F</span><span class="race-rider">Bristol</span></div>
+            <div class="race-row"><span class="race-time">12:01 PM</span><span class="race-name">Women Cat 3/4 (24 mi)</span></div>
+            <div class="race-row"><span class="race-time">12:02 PM</span><span class="race-name">Fixed Gear Open (24 mi)</span></div>
+            <div class="race-row"><span class="race-time">1:30 PM</span><span class="race-name">Men Pro/1/2 (40 miles)</span></div>
+            <div class="race-row highlighted"><span class="race-time">1:32 PM</span><span class="race-name">Men Cat 3/4 (24 miles)</span><span class="race-duration">72&deg;F</span><span class="race-rider">Zavier</span></div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- TAB: INFO & LOGISTICS                                         -->
+<!-- ============================================================ -->
+<div class="tab-content tc-info">
+    <div class="stitle"><span class="icon">&#9432;</span> Info &amp; Logistics</div>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+            <h3>&#127968; Airbnb / Home Base</h3>
+            <div class="address">231 West Queen Street, Hampton, VA 23669</div>
+            <p style="margin-top:8px;"><a href="https://www.google.com/maps/dir/231+West+Queen+Street,+Hampton,+VA+23669" target="_blank" rel="noopener">Open in Google Maps &rarr;</a></p>
+        </div>
+
+        <div class="info-card">
+            <h3>&#128197; Thursday &mdash; Packet Pickup</h3>
+            <p><strong>Coastal Fermentory Uptown</strong><br>12515 Jefferson Ave, Newport News, VA 23602<br>5:30 PM &ndash; 8:30 PM<br>Goldsprints competition by Haute Bicycle Co.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>&#128205; Friday &mdash; Todd Stadium</h3>
+            <p><strong>12465 Warwick Blvd, Newport News, VA 23606</strong></p>
+            <ul style="margin-top:6px;">
+                <li>~18 min drive from Airbnb</li>
+                <li>Parking available in the stadium lot</li>
+                <li>Spectating is free &mdash; great sightlines from the stands</li>
+            </ul>
+            <p style="margin-top:6px;"><a href="https://www.google.com/maps/dir/231+West+Queen+Street,+Hampton,+VA+23669/12465+Warwick+Blvd,+Newport+News,+VA+23606" target="_blank" rel="noopener">Directions from Airbnb &rarr;</a></p>
+        </div>
+
+        <div class="info-card">
+            <h3>&#128205; Friday PM &mdash; City Center Hill Climb</h3>
+            <p><strong>751 Lake Front Commons, Newport News, VA 23606</strong></p>
+            <ul style="margin-top:6px;">
+                <li>~14 min drive from Airbnb</li>
+                <li>6:30 PM &ndash; 9:30 PM</li>
+                <li>Start times emailed on Thursday</li>
+                <li>City Center has ample parking garages</li>
+            </ul>
+            <p style="margin-top:6px;"><a href="https://www.google.com/maps/dir/231+West+Queen+Street,+Hampton,+VA+23669/751+Lake+Front+Commons,+Newport+News,+VA+23606" target="_blank" rel="noopener">Directions from Airbnb &rarr;</a></p>
+        </div>
+
+        <div class="info-card">
+            <h3>&#128205; Saturday AM &mdash; Crawford Road TT</h3>
+            <p><strong>Yorktown Middle School</strong><br>11201 George Washington Memorial Hwy, Yorktown, VA 23690</p>
+            <ul style="margin-top:6px;">
+                <li>~25 min drive from Airbnb</li>
+                <li>Parking at the school</li>
+                <li>7:30 AM &ndash; 10:30 AM</li>
+            </ul>
+            <p style="margin-top:6px;"><a href="https://www.google.com/maps/dir/231+West+Queen+Street,+Hampton,+VA+23669/11201+George+Washington+Memorial+Hwy,+Yorktown,+VA+23690" target="_blank" rel="noopener">Directions from Airbnb &rarr;</a></p>
+        </div>
+
+        <div class="info-card">
+            <h3>&#128205; Saturday PM &mdash; Twilight Criterium</h3>
+            <p><strong>Newport News City Hall</strong><br>2400 Washington Ave, Newport News, VA 23609</p>
+            <ul style="margin-top:6px;">
+                <li>~10 min drive from Airbnb</li>
+                <li>Street parking and nearby lots</li>
+                <li>Food trucks &amp; vendor expo on site</li>
+                <li>Racing goes until 9:30 PM &mdash; bring layers for evening</li>
+            </ul>
+            <p style="margin-top:6px;"><a href="https://www.google.com/maps/dir/231+West+Queen+Street,+Hampton,+VA+23669/2400+Washington+Ave,+Newport+News,+VA+23609" target="_blank" rel="noopener">Directions from Airbnb &rarr;</a></p>
+        </div>
+
+        <div class="info-card">
+            <h3>&#128205; Sunday &mdash; Fort Eustis Circuit Race</h3>
+            <p><strong>Anderson Field House</strong><br>643 Dickman St, Fort Eustis, VA 23604</p>
+            <ul style="margin-top:6px;">
+                <li>~24 min drive from Airbnb</li>
+                <li><strong>Military installation</strong> &mdash; follow posted security at the gate</li>
+                <li>Bring valid photo ID for all adults</li>
+                <li>Parking at the field house</li>
+            </ul>
+            <p style="margin-top:6px;"><a href="https://www.google.com/maps/dir/231+West+Queen+Street,+Hampton,+VA+23669/643+Dickman+St,+Fort+Eustis,+VA+23604" target="_blank" rel="noopener">Directions from Airbnb &rarr;</a></p>
+        </div>
+
+        <div class="info-card">
+            <h3>&#128279; Useful Links</h3>
+            <ul>
+                <li><a href="https://www.tourofnewportnews.com/" target="_blank">Tour of Newport News Official Site</a></li>
+                <li><a href="https://www.tourofnewportnews.com/schedule" target="_blank">Full Official Schedule</a></li>
+                <li><a href="https://www.bikereg.com/tour-of-newport-news" target="_blank">BikeReg &mdash; Registration</a></li>
+                <li><a href="https://www.facebook.com/people/Tour-of-Newport-News/100083556635029/" target="_blank">Facebook Page</a></li>
+                <li><a href="https://www.instagram.com/tour_of_newport_news/" target="_blank">Instagram</a></li>
+                <li><a href="https://forecast.weather.gov/MapClick.php?CityName=Newport+News&state=VA" target="_blank">NWS Weather Forecast</a></li>
+                <li><a href="https://www.road-results.com/" target="_blank">Road-Results.com &mdash; Race Results</a></li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+
+<!-- Source -->
+<div class="footer">
+    Race data from <a href="https://www.tourofnewportnews.com/schedule" target="_blank">tourofnewportnews.com</a> &middot; Weather from <a href="https://weather.gov" target="_blank">NWS</a> &middot; Last updated: April 8, 2026
+</div>
+
+</div><!-- /container -->
+</body>
+</html>
