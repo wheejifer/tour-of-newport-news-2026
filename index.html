@@ -521,6 +521,7 @@
                 allRows = allRows.concat(json.data[group]);
             });
             // Each row is an array: [bib, pid, place, bib2, displayName, team, ...]
+            var total = allRows.length;
             // Find our riders
             tds.forEach(function(td) {
                 var surname = td.dataset.rider;
@@ -530,7 +531,7 @@
                     var place = row[2] || '';
                     if (name.toUpperCase().indexOf(surname) === 0) {
                         if (place && !isNaN(place)) {
-                            td.textContent = ordinal(parseInt(place));
+                            td.textContent = ordinal(parseInt(place)) + ' / ' + total;
                             td.style.fontWeight = '700';
                             td.style.fontStyle = 'normal';
                             if (parseInt(place) <= 3) td.style.color = '#2b8a3e';
